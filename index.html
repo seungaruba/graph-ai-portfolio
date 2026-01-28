@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oluwaseun Garuba | Generative AI Portfolio</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        :root {
+            /* Palette inspired by the reference image (Warm Neutrals) */
+            --bg-main: #f4f1ea; /* Soft warm beige/grey */
+            --bg-card: #ffffff;
+            --text-main: #2c2c2c; /* Charcoal for sharp contrast */
+            --text-muted: #666666;
+            --accent-line: #d1d1d1;
+            --accent-gold: #b0a491; /* Muted taupe/gold */
+            --btn-hover: #e8e6df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Garamond', 'Georgia', 'Times New Roman', serif; /* Updated to Garamond globally */
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            /* Elegant Serif as requested and inspired by image */
+            font-family: 'Garamond', 'Georgia', 'Times New Roman', serif;
+            font-weight: 400; /* Lighter weight for elegance */
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        h1 { 
+            font-size: 4rem; 
+            letter-spacing: -0.5px; 
+            margin-bottom: 1.5rem;
+            text-transform: uppercase; /* Matching the 'TRANSFORM YOUR IMAGE' vibe */
+        }
+        
+        h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 3rem; 
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* Specific fix for the text below the tag as requested */
+        .hero-bio {
+            font-family: 'Garamond', 'Georgia', serif;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            font-style: italic; /* Adding a touch of elegance */
+        }
+
+        p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(244, 241, 234, 0.9); /* Matches bg-main */
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        /* Decorative bracket line similar to the image */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            width: 1px;
+            height: 60%;
+            background: rgba(0,0,0,0.1);
+            display: none; /* Hidden on mobile, shown on desktop */
+        }
+        @media(min-width: 768px) { .hero::before { display: block; } }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 5px;
+        }
+
+        /* Inspired by the pill buttons in the image */
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-main);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--text-main);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- CARDS (Modules & Submissions) --- */
+        /* Changed from dark glass to clean white cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 4px; /* Less rounded, more editorial */
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: var(--accent-gold);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            height: 500px;
+            background-color: #e5e2da; /* Placeholder for an image */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        /* Frame effect inspired by image */
+        .about-visual::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid #fff;
+        }
+
+        .about-initials {
+            font-family: 'Garamond', serif;
+            font-size: 10rem;
+            color: #fff;
+            opacity: 0.8;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-start;
+        }
+
+        /* Pill shaped skill tags inspired by the menu buttons in image */
+        .skill-tag {
+            font-size: 0.7rem;
+            padding: 0.6rem 1.5rem;
+            background: #e8e6df;
+            border-radius: 50px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- COURSE MODULES --- */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-number {
+            font-family: 'Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .module-topics {
+            list-style: none;
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 1.5rem;
+        }
+
+        .module-topics li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .module-topics li::before {
+            content: "—";
+            color: var(--accent-gold);
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- PORTFOLIO SUBMISSIONS --- */
+        .submission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .submission-card {
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid var(--text-main); /* Outline style */
+        }
+
+        .submission-card:hover {
+            background: var(--text-main);
+        }
+        
+        .submission-card:hover h3, 
+        .submission-card:hover p,
+        .submission-card:hover .submission-icon {
+            color: #fff;
+        }
+
+        .submission-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            margin-top: 6rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero::before { display: none; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Stacey Naglie Style</div> <!-- Playful nod to image style, but kept original initials below -->
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#course">The Course</a>
+                <a href="#portfolio">Submissions</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="hero-tag">Generative AI for Work & Research</span>
+            <h1>Oluwaseun Garuba</h1>
+            <!-- Applied Garamond here as requested -->
+            <p class="hero-bio">
+                Quality Improvement Specialist & Data Analytics Enthusiast. <br>
+                Exploring the frontiers of AI-driven research and automation.
+            </p>
+            <a href="#portfolio" class="btn-primary">View Portfolio</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="about-initials">OG</div>
+                </div>
+                <div class="about-info">
+                    <h2>About Me</h2>
+                    <p>
+                        I am a Quality Improvement and sustainable systems enthusiast with over 7 years of experience developing, 
+                        coordinating, and implementing initiatives driven by effective data use. I have a strong history 
+                        of working with stakeholders like the CDC, FMOH, and NASCP in HIV programming across Nigeria.
+                    </p>
+                    <p>
+                        As a member of the International Society for Quality in Health Care (ISQua) and a Data Analytics enthusiast 
+                        proficient in Excel and R, I am passionate about leveraging technology to improve health outcomes and operational efficiency.
+                    </p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Analysis</span>
+                        <span class="skill-tag">Project Management</span>
+                        <span class="skill-tag">Quality Improvement</span>
+                        <span class="skill-tag">Generative AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section -->
+    <section id="course" style="background-color: #fff;">
+        <div class="container">
+            <h2>The Course</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 4rem auto; font-style: italic;">
+                An intensive journey through "Generative AI for Work & Research" provided by The GRAPH Courses.
+            </p>
+            
+            <div class="modules-grid">
+                <!-- Module 1 -->
+                <div class="card">
+                    <span class="module-number">Module 01</span>
+                    <h3>Websites, Docs & Presentations</h3>
+                    <p>Learning how LLMs work and generating text responsibly for grants and papers.</p>
+                    <ul class="module-topics">
+                        <li>Responsible text generation</li>
+                        <li>No-code websites</li>
+                        <li>Document formatting</li>
+                    </ul>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="card">
+                    <span class="module-number">Module 02</span>
+                    <h3>AI-Automated Data Analysis</h3>
+                    <p>Mastering AI tools for transparent and ethical data analysis and reporting.</p>
+                    <ul class="module-topics">
+                        <li>ChatGPT Code Interpreter</li>
+                        <li>Automated dashboards</li>
+                        <li>Julius for datasets</li>
+                    </ul>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="card">
+                    <span class="module-number">Module 03</span>
+                    <h3>GenAI for Research & Text Analysis</h3>
+                    <p>Accelerating information gathering and synthesizing knowledge from large text collections.</p>
+                    <ul class="module-topics">
+                        <li>Literature reviews (Elicit/LiteRev)</li>
+                        <li>Sentiment analysis</li>
+                        <li>Knowledge maps</li>
+                    </ul>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="card">
+                    <span class="module-number">Module 04</span>
+                    <h3>Custom GPTs and Chatbots</h3>
+                    <p>Building specialized chatbots for research assistance and knowledge management.</p>
+                    <ul class="module-topics">
+                        <li>RAG systems</li>
+                        <li>Custom GPTs</li>
+                        <li>Botpress workflows</li>
+                    </ul>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="card">
+                    <span class="module-number">Module 05</span>
+                    <h3>AI for Task Automation</h3>
+                    <p>Designing responsible AI agents for literature monitoring and app-to-app workflows.</p>
+                    <ul class="module-topics">
+                        <li>AI agent systems</li>
+                        <li>Email automation</li>
+                        <li>Browser control agents</li>
+                    </ul>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="card">
+                    <span class="module-number">Module 06</span>
+                    <h3>GenAI for Communication</h3>
+                    <p>Creating authentic assets for sharing findings responsibly.</p>
+                    <ul class="module-topics">
+                        <li>Research summaries</li>
+                        <li>Scientific figures design</li>
+                        <li>Video abstracts</li>
+                    </ul>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="card" style="border-color: var(--accent-gold);">
+                    <span class="module-number">Module 07</span>
+                    <h3>Capstone Project</h3>
+                    <p>Collaborating to create and refine a final AI solution or tool.</p>
+                    <ul class="module-topics">
+                        <li>Project showcase</li>
+                        <li>Peer feedback</li>
+                        <li>Public Q&A</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submissions Section -->
+    <section id="portfolio">
+        <div class="container">
+            <h2>Weekly Submissions</h2>
+            <div class="submission-grid">
+                <!-- Placeholders for weekly work -->
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">I</div>
+                    <h3>Week 1</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Assignment</p>
+                </a>
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">II</div>
+                    <h3>Week 2</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Assignment</p>
+                </a>
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">III</div>
+                    <h3>Week 3</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Assignment</p>
+                </a>
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">IV</div>
+                    <h3>Week 4</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Assignment</p>
+                </a>
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">V</div>
+                    <h3>Week 5</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Assignment</p>
+                </a>
+                <a href="#" class="card submission-card">
+                    <div class="submission-icon">VII</div>
+                    <h3>Capstone</h3>
+                    <p style="font-size: 0.8rem; margin: 0;">Final Project</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Oluwaseun Garuba. All rights reserved.</p>
+            <p style="opacity: 0.5; margin-top: 1rem;">Generative AI for Work & Research Portfolio</p>
+        </div>
+    </footer>
+
+</body>
+</html>
